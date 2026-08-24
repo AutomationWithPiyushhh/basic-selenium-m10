@@ -12,24 +12,22 @@ public class JSPopup {
 		WebDriver driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
-		
+
 		driver.get("https://automationwithpiyush.vercel.app/popups.html");
-			
-		
-//		Thread.sleep(3000);
-		
+
+		Thread.sleep(3000);
+
 //		explicit wait
-		
-		
+
 		Alert ale = driver.switchTo().alert();
+
+		String text = ale.getText();
 		ale.sendKeys("Dingi");
 //		ale.accept();
 		ale.dismiss();
-		
-		String text = ale.getText();
+
 		System.out.println(text);
-		
-		
+
 		Thread.sleep(3000);
 		driver.quit();
 	}
